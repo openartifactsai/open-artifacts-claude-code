@@ -5,7 +5,20 @@ and comment. Type `/open-artifacts slides a 6-slide pitch for this repo` (or `de
 
 ## Install
 
-With Node.js 22.18+ installed, add the [prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-claude-code)
+Install the plugin that Open Artifacts carries, with one command or with Open Artifacts Desktop's
+**Agent plugins** in the sidebar (**Install**). It is the same version as your command line or Desktop, and nothing is
+downloaded:
+
+```bash
+open-artifacts agents install claude-code
+```
+
+It uses `claude plugin marketplace add` and `claude plugin install` for you, from a folder it keeps in
+`<home>/agent-plugins/`. Then run `/reload-plugins` or start a new session. `open-artifacts agents list` shows the
+installed version and whether it needs an update. Node.js 22.18+ must be installed.
+
+Or install it from the plugin's repository with Claude Code's own commands. With Node.js 22.18+ installed, add the
+[prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-claude-code)
 as a marketplace and install the plugin from it. Nothing is downloaded by hand:
 
 ```bash
@@ -22,6 +35,14 @@ extract it to a permanent location and add that folder instead:
 `claude --plugin-dir "/path/to/open-artifacts-plugins/claude-code"`.
 
 ## Upgrade
+
+From Open Artifacts: `open-artifacts agents update claude-code` (or **Update** in Desktop's **Agent plugins** in the
+sidebar; `agents update --all` updates every app whose plugin is older), after you have updated Open Artifacts, then
+`/reload-plugins` or a new session. `agents uninstall claude-code` removes it. If the plugin was installed from the
+repository, the ZIP or a checkout, Open Artifacts replaces it only after you agree: Desktop asks, and the command
+needs `--replace`.
+
+From the repository, with Claude Code's own commands:
 
 ```bash
 claude plugin marketplace update open-artifacts
@@ -40,7 +61,8 @@ and run `/reload-plugins`.
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](https://github.com/openartifactsai/open-artifacts/blob/main/plugins/README.md#switching-from-the-open-artifact-plugin)).
-To switch, remove the old plugin and its catalog, then follow [Install](#install):
+To switch, run `open-artifacts agents migrate claude-code` (Desktop: **Migrate**), which removes the old plugin and
+installs the new one. By hand, remove the old plugin and its catalog, then follow [Install](#install):
 
 ```bash
 claude plugin uninstall open-artifact@open-artifact
